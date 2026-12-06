@@ -161,24 +161,47 @@
 }
 
 /* orbit sizes */
-#orbit-1 { --full-orbit: 190px; }
-#orbit-2 { --full-orbit: 200px; }
-#orbit-3 { --full-orbit: 290px; }
-#orbit-4 { --full-orbit: 320px; }
-#orbit-main { --full-orbit: 530px; }
-#orbit-5 { --full-orbit: 820px; }
-#orbit-6 { --full-orbit: 850px; }
-#orbit-7 { --full-orbit: 910px; }
+.orbit-container {
+    --outer-orbit: calc(100vh - 40px);
+    --outer-orbit: clamp(600px, calc(100vmin - 40px), 1000px);
+    --main-orbit: calc(var(--outer-orbit) * 0.6);
+    --sub-orbit: calc(var(--outer-orbit) * 0.35);
+    --inner-orbit: calc(var(--outer-orbit) * 0.2);
+}
+
+/* #orbit-1     { --full-orbit: 190px; }
+#orbit-2     { --full-orbit: 200px; }
+
+#orbit-3     { --full-orbit: 290px; }
+#orbit-4     { --full-orbit: 320px; }
+
+#orbit-main  { --full-orbit: 530px; }
+
+#orbit-5     { --full-orbit: 820px; }
+#orbit-6     { --full-orbit: 850px; }
+#orbit-7     { --full-orbit: 910px; } */
+
+#orbit-1     { --full-orbit: calc(var(--inner-orbit) - 10px); }
+#orbit-2     { --full-orbit: var(--inner-orbit); }
+
+#orbit-3     { --full-orbit: calc(var(--sub-orbit) - 30px); }
+#orbit-4     { --full-orbit: var(--sub-orbit); }
+
+#orbit-main  { --full-orbit: var(--main-orbit); }
+
+#orbit-5     { --full-orbit: calc(var(--outer-orbit) - 90px); }
+#orbit-6     { --full-orbit: calc(var(--outer-orbit) - 60px); }
+#orbit-7     { --full-orbit: var(--outer-orbit); }
 
 @media (max-width: 767px) {
-    #orbit-1 { --full-orbit: 190px; }
-    #orbit-2 { --full-orbit: 200px; }
-    #orbit-3 { --full-orbit: 390px; }
-    #orbit-4 { --full-orbit: 410px; }
-    #orbit-main { --full-orbit: 260px; }
-    #orbit-5 { --full-orbit: 500px; }
-    #orbit-6 { --full-orbit: 530px; }
-    #orbit-7 { --full-orbit: 590px; }
+    /* #orbit-1     { --full-orbit: 190px; }
+    #orbit-2     { --full-orbit: 200px; } */
+    /* #orbit-3     { --full-orbit: 390px; }
+    #orbit-4     { --full-orbit: 410px; }
+    #orbit-main  { --full-orbit: 260px; }
+    #orbit-5     { --full-orbit: 500px; }
+    #orbit-6     { --full-orbit: 530px; }
+    #orbit-7     { --full-orbit: 590px; } */
 
     .orbit-menu-item {
         border: 1px solid #fff;
