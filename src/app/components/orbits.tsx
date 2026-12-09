@@ -96,12 +96,12 @@ export default function Orbits() {
             {/* MAIN ORBIT!! */}
             <div id="orbit-main" className="orbit main-orbit">
                 <Link href="/events" className="node active" style={{ transform: "rotate(30deg)", }} data-node="1" onMouseEnter={(e) => {handleNodeHover(e)}}></Link>
-                <Link href="/contact" className="node" style={{ transform: "rotate(150deg)", }} data-node="2" onMouseEnter={(e) => {handleNodeHover(e)}}></Link>
-                <Link href="/about" className="node" style={{ transform: "rotate(270deg)", }} data-node="3" onMouseEnter={(e) => {handleNodeHover(e)}}></Link>
+                <Link href="/join" className="node" style={{ transform: "rotate(150deg)", }} data-node="2" onMouseEnter={(e) => {handleNodeHover(e)}}></Link>
+                <Link href="/sites" className="node" style={{ transform: "rotate(270deg)", }} data-node="3" onMouseEnter={(e) => {handleNodeHover(e)}}></Link>
 
                 <Link href="/events" className="orbit-menu-item active left-item" data-node="1" onMouseEnter={(e) => {handleNodeTextHover(e)}}>Events</Link>
-                <Link href="/contact" className="orbit-menu-item right-item" data-node="2" onMouseEnter={(e) => {handleNodeTextHover(e)}}>Join</Link>
-                <Link href="/about" className="orbit-menu-item bottom-item" data-node="3" onMouseEnter={(e) => {handleNodeTextHover(e)}}>Sites</Link>
+                <Link href="/join" className="orbit-menu-item right-item" data-node="2" onMouseEnter={(e) => {handleNodeTextHover(e)}}>Join</Link>
+                <Link href="/sites" className="orbit-menu-item bottom-item" data-node="3" onMouseEnter={(e) => {handleNodeTextHover(e)}}>Sites</Link>
             </div>
 
             <div id="orbit-5" className="orbit dotted-orbit"></div>
