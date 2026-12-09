@@ -1,0 +1,125 @@
+/* Fae sky: gradient backdrop + sparkles, moons, and drifting wisps.
+   Everything is pure CSS animation; positions come from inline custom properties. */
+
+.fae-sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 214, 236, 0.9), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(214, 236, 255, 0.9), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(228, 214, 255, 0.9), transparent 50%),
+        linear-gradient(160deg, #ffd6ec 0%, #e4d6ff 50%, #d6ecff 100%);
+}
+
+/* ---------- Sparkles ---------- */
+
+.fae-sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    background: var(--color);
+    clip-path: polygon(
+        50% 0%, 61% 39%, 100% 50%, 61% 61%,
+        50% 100%, 39% 61%, 0% 50%, 39% 39%
+    );
+    opacity: 0;
+    animation: fae-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fae-twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.4) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* ---------- Moons ---------- */
+
+.fae-moon {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    /* The inset shadow is the crescent; the rest of the circle stays see-through. */
+    box-shadow: inset calc(var(--size) * -0.3) 0 0 0 var(--color);
+    filter: drop-shadow(0 0 8px rgba(255, 240, 180, 0.8));
+    opacity: 0.85;
+    transform: rotate(var(--rot));
+    animation: fae-moon-bob var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fae-moon-bob {
+    0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+    50% { transform: translateY(-16px) rotate(calc(var(--rot) + 8deg)); }
+}
+
+/* ---------- Wisps ---------- */
+
+.fae-wisp {
+    position: absolute;
+    left: var(--x);
+    bottom: -25%;
+    width: var(--size);
+    height: calc(var(--size) * 1.6);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--color) 0%, transparent 70%);
+    filter: blur(14px);
+    opacity: 0;
+    animation: fae-wisp-drift var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fae-wisp-drift {
+    0% { transform: translate(0, 0) scale(0.8) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.55; }
+    50% { transform: translate(45px, -60vh) scale(1.1) rotate(15deg); }
+    85% { opacity: 0.4; }
+    100% { transform: translate(-35px, -130vh) scale(0.7) rotate(-10deg); opacity: 0; }
+}
+
+/* ---------- Title pill: frosted glass with a soft glow ---------- */
+
+.fae-title-pill {
+    position: relative;
+    z-index: 1; /* sits above the fixed sky (z-index 0) */
+    display: inline-block;
+    margin: 1.5rem;
+    padding: 0.5em 1.4em;
+    border-radius: 9999px;
+    color: #6b3a8c;
+    font-weight: 700;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+        0 0 18px rgba(255, 179, 230, 0.7),
+        0 0 40px rgba(217, 194, 255, 0.6),
+        inset 0 0 14px rgba(255, 255, 255, 0.5);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    animation: fae-pill-glow 5s ease-in-out infinite;
+}
+
+@keyframes fae-pill-glow {
+    0%, 100% { box-shadow: 0 0 18px rgba(255, 179, 230, 0.7), 0 0 40px rgba(217, 194, 255, 0.6), inset 0 0 14px rgba(255, 255, 255, 0.5); }
+    50% { box-shadow: 0 0 26px rgba(191, 227, 255, 0.8), 0 0 56px rgba(255, 179, 230, 0.6), inset 0 0 18px rgba(255, 255, 255, 0.6); }
+}
+
+/* ---------- Reduced motion: hold still, keep it pretty ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .fae-sparkle,
+    .fae-moon,
+    .fae-wisp,
+    .fae-title-pill {
+        animation: none;
+    }
+
+    .fae-sparkle { opacity: 0.7; }
+    .fae-wisp { opacity: 0.3; bottom: 10%; }
+}

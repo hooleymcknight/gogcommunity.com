@@ -1,4 +1,5 @@
-[data-path="login"] .fireteam {
+[data-path="login"] .fireteam,
+.unique-styling .fireteam {
     display: none;
 }
 

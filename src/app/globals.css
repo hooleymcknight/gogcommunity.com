@@ -47,7 +47,7 @@ body {
   }
 }
 
-html {
+html:not(.unique-styling) {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
@@ -61,7 +61,7 @@ html {
     background-attachment: fixed;
 }
 
-body {
+html:not(.unique-styling) body {
     /* background: var(--background); */
     /* background: linear-gradient(25deg, #3b1348 4%, #000); */
     color: var(--foreground);
