@@ -1,0 +1,108 @@
+/* Fae notes: soft cream boxes with moss growing on them, zigzagging down the sky.
+   They hold still; only the sky's wisps move. */
+
+.fae-notes {
+    position: relative;
+    z-index: 1; /* above the fixed sky */
+    width: 100%;
+    max-width: 720px;
+    padding: 0 16px 56px;
+    font-family: var(--font-hand), cursive;
+    color: #4a2a63;
+}
+
+.fae-subtitle {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #8a3fb0;
+    margin: 0 0 2rem;
+}
+
+.fae-note-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fae-note {
+    position: relative;
+    width: 58%;
+    margin: 0 0 38px;
+    padding: 26px 22px 12px;
+    background: rgba(251, 248, 238, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px 30px 20px 28px;
+    box-shadow: 0 4px 14px rgba(88, 118, 68, 0.25);
+    font-weight: bold;
+}
+
+/* Moss along the top edge; it hangs a little outside the box. */
+.fae-moss {
+    position: absolute;
+    left: -10px;
+    top: -25px;
+    width: calc(100% + 20px);
+    height: 60px;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Every other box grows its big patch on the right instead. */
+.fae-note:nth-child(even) .fae-moss {
+    transform: scaleX(-1);
+}
+
+/* Left, then right, then left... each with its own small tilt. */
+.fae-note:nth-child(odd) {
+    margin-left: 2%;
+    rotate: -1.2deg;
+}
+
+.fae-note:nth-child(even) {
+    margin-left: auto;
+    margin-right: 2%;
+    rotate: 1deg;
+}
+
+.fae-note:nth-child(3n) {
+    rotate: 1.6deg;
+}
+
+.fae-note-text {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    white-space: pre-wrap; /* shows the notes exactly as written: line breaks and spacing kept */
+}
+
+.fae-note-name {
+    display: block;
+    margin-top: 4px;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #8a3fb0;
+}
+
+/* small dotted flourish under each name */
+.fae-note-name::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 6px;
+    margin-top: 2px;
+    /* background: radial-gradient(circle at 3px 3px, #c79ae6 2px, transparent 2.5px) 0 0 / 9px 6px repeat-x; */
+}
+
+@media (max-width: 640px) {
+    .fae-note { width: 84%; }
+    .fae-note-text { font-size: 1.4rem; }
+}
+
+/* Discord emoji inside notes: sized to the text. */
+.fae-emoji {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0 0.08em;
+    vertical-align: -0.2em;
+}

@@ -1,0 +1,18 @@
+/* Fonts for Faye's page. The font file lives in src/fonts. */
+
+@font-face {
+    font-family: "Mossy";
+    src: url("../../fonts/Mossy.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap; /* show fallback text right away, swap when the font loads */
+}
+
+:root {
+    --font-mossy: "Mossy", cursive;
+}
+
+/* Handy class: put className="fae-mossy" on anything that should use it. */
+.fae-mossy {
+    font-family: var(--font-mossy);
+}

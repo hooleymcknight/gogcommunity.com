@@ -3,13 +3,18 @@
     display: none;
 }
 
+.include-fireteam.fireteam {
+    display: flex;
+}
+
 /* login link */
 .fireteam {
+    display: none;
     position: fixed;
     top: 80px;
     right: 80px;
     z-index: 300;
-    display: flex;
+    /* display: flex; */
     flex-direction: column;
     gap: 14px;
 }

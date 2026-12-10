@@ -1,0 +1,27 @@
+/* Handwritten title with a vine underneath: no container, no pill. */
+
+.fae-title {
+    position: relative;
+    z-index: 1; /* above the fixed sky */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 2rem 0 0.5rem;
+}
+
+.fae-title-text {
+    margin: 0;
+    /* font-family: var(--font-title-hand), cursive; */
+    font-size: clamp(2.6rem, 8vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    color: #6b3a8c;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
+}
+
+.fae-title-vine {
+    width: min(300px, 70vw);
+    height: auto;
+    margin-top: 2px;
+}

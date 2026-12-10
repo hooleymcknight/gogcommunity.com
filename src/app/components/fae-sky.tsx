@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import "../styles/fae-fonts.css";
 import "../styles/fae-sky.css";
 
 type SkyStyle = CSSProperties & Record<`--${string}`, string>;
@@ -14,9 +15,9 @@ function rand(index: number, axis: number): number {
 const SPARKLE_COLORS: string[] = ["#ffffff", "#ffb3e6", "#d9c2ff", "#bfe3ff"];
 const WISP_COLORS: string[] = ["#ffb3e6", "#d9c2ff", "#bfe3ff", "#ffffff"];
 
-const SPARKLE_COUNT: number = 28;
+const SPARKLE_COUNT: number = 14;
 const MOON_COUNT: number = 5;
-const WISP_COUNT: number = 8;
+const WISP_COUNT: number = 22;
 
 export default function FaeSky() {
     const sparkles: SkyStyle[] = Array.from({ length: SPARKLE_COUNT }, (_, i: number): SkyStyle => ({
@@ -40,9 +41,10 @@ export default function FaeSky() {
 
     const wisps: SkyStyle[] = Array.from({ length: WISP_COUNT }, (_, i: number): SkyStyle => ({
         "--x": `${(rand(i + 1, 0) * 90).toFixed(1)}%`,
-        "--size": `${(70 + rand(i, 2) * 90).toFixed(0)}px`,
-        "--dur": `${(16 + rand(i, 3) * 14).toFixed(1)}s`,
-        "--delay": `-${(rand(i, 4) * 25).toFixed(1)}s`,
+        "--y": `${(rand(i + 2, 1) * 92 + 3).toFixed(1)}%`,
+        "--size": `${(7 + rand(i, 2) * 9).toFixed(0)}px`,
+        "--dur": `${(8 + rand(i, 3) * 7).toFixed(1)}s`,
+        "--delay": `-${(rand(i, 4) * 14).toFixed(1)}s`,
         "--color": WISP_COLORS[i % WISP_COLORS.length],
     }));
 

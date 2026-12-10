@@ -1,0 +1,23 @@
+{
+    "sparkling_heart": {
+        "svg_src": "https://discord.com/assets/67f0829ea7332685.svg"
+    },
+    "people_hugging": {
+        "svg_src": "https://discord.com/assets/78f24f398f77cb09.svg"
+    },
+    "heart": {
+        "svg_src": "https://discord.com/assets/8838f014a5d2ce59.svg"
+    },
+    "tada": {
+        "svg_src": "https://discord.com/assets/f7750b45770701de.svg"
+    },
+    "partying_face": {
+        "svg_src": "https://discord.com/assets/051752c90c96621c.svg"
+    },
+    "heart_pulse": {
+        "svg_src": "https://discord.com/assets/453654b9f13ea463.svg"
+    },
+    "purple_heart": {
+        "svg_src": "https://discord.com/assets/1f8ac1eb4350eff0.svg"
+    }
+}
