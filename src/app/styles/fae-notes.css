@@ -106,3 +106,15 @@
     margin: 0 0.08em;
     vertical-align: -0.2em;
 }
+
+/* Phones: let the moss shrink with the note instead of staying full size.
+   The height follows the width (same 440:60 shape as the drawing), and the
+   lift above the box is a percentage of the moss's own height. */
+@media (max-width: 767px) {
+    .fae-moss {
+        height: auto;
+        aspect-ratio: 440 / 60;
+        top: 0;
+        translate: 0 -42%;
+    }
+}

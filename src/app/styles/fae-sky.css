@@ -1,6 +1,13 @@
 /* Fae sky: gradient backdrop + sparkles, moons, and drifting wisps.
    Everything is pure CSS animation; positions come from inline custom properties. */
 
+@media (max-width: 767px) {
+    .main-container {
+        margin-top: 0 !important;
+        padding: 0;
+    }
+}
+
 .fae-sky {
     position: fixed;
     inset: 0;
