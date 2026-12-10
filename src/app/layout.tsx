@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </head>
             <body className="min-h-full flex flex-col">
                 <PathFlags />
-                <Fireteam />
+                {/* <Fireteam /> */}
                 {children}
             </body>
         </html>
