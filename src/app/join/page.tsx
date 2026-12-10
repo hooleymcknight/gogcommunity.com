@@ -101,7 +101,7 @@ export default function Join() {
     return (
         <>
             <div className="main-container index-main-container flex fixed w-full top-0 left-0 grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-                <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start overflow-y-auto max-h-[80vh]">
+                <main className="flex flex-col gap-[16px] row-start-2 items-center sm:items-start w-[80%]! max-w-[1200px]">
                     <h1>Join GoG Community</h1>
                     <p>GoG Community, or "gogcomm" (pronounced: gawg-com).</p>
                     <p>
@@ -120,12 +120,12 @@ export default function Join() {
                     </a>
 
                     {sections.map((section: JoinSection) => (
-                        <div key={section.id} className="flex flex-col gap-1">
-                            <h2>{section.title}</h2>
+                        <div key={section.id} className="flex flex-col gap-1 mt-4">
+                            <h2 className="mb-2">{section.title}</h2>
                             {typeof(section.body) === 'string' ? 
                                 <p>{section.body}</p>
                             :
-                                <ul>
+                                <ul className="rules-list">
                                     {section.body.map(x => 
                                         <li key={x.bold}><b>{formatOneLink(x.bold)}</b> {x.content}</li>
                                     )}
