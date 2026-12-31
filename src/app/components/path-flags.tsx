@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 // Pages (path without the leading slash) that get the .unique-styling class on <html>.
-const UNIQUE_PAGES: string[] = ["faefolk11"];
+const UNIQUE_PAGES: string[] = ["faefolk11", "indigocontinuum72"];
 
 // Renders nothing. Keeps <html data-path> and .unique-styling in sync with the current page.
 export default function PathFlags(): null {

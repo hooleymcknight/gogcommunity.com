@@ -1,0 +1,63 @@
+body {
+    background: url('./_assets/graphic-design-bg.png');
+}
+
+h1 {
+    font-family: Papyrus;
+    font-size: 72px;
+    color: #CB3533;
+    grid-area: title;
+}
+
+.grid {
+    display: grid;
+    grid-template-areas:
+        "title title pfp"
+        "bio bio pfp"
+        "socials socials socials"
+        "twitch twitch twitch"
+    ;
+}
+
+.bio {
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+    font-size: 41px;
+    grid-area: bio;
+}
+
+.socials {
+    display: flex;
+    flex-direction: row;
+    text-decoration: underline;
+    color: blue;
+    font-size: 41px;
+    font-family: Papyrus;
+    grid-area: socials;
+    justify-content: space-around;
+    margin-top: 50px;
+
+    > * {
+        background-image: url('./_assets/frog2.png');
+        background-position: center;
+        background-size: 80%;
+        border: 1px solid black;
+
+        &:hover {
+            color: red;
+        }
+    }
+}
+
+.img {
+    grid-area: pfp;
+
+    img {
+        width: 350px;
+    }
+}
+
+.twitch-container {
+    width: calc(100vw - 160px);
+    grid-area: twitch;
+    font-family: 'Times New Roman', Times, serif;
+}
